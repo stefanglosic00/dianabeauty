@@ -2,7 +2,7 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import Image from 'next/image';
-import { Menu, X, ArrowRight, Star, Sparkles, Feather, Flower2, Play, Plus, Minus, MapPin, Phone, Clock, Send, Instagram, Quote } from 'lucide-react';
+import { Menu, X, ArrowRight, Star, Sparkles, Feather, Flower2, Play, Plus, Minus, MapPin, Phone, Clock, Send, Quote } from 'lucide-react';
 import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
 
 export default function DianaEtherealHome() {
@@ -10,7 +10,6 @@ export default function DianaEtherealHome() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isPriceListOpen, setIsPriceListOpen] = useState(false);
   const [activeDot, setActiveDot] = useState(0);
-  const [activeIgDot, setActiveIgDot] = useState(0);
   const [openFAQ, setOpenFAQ] = useState<number | null>(0);
 
   const scrollContainerRef = useRef<HTMLDivElement>(null);
@@ -31,9 +30,6 @@ export default function DianaEtherealHome() {
     { text: "Vopsitul și stilizarea sprâncenelor la Diana Beauty sunt perfecte! Personalul este prietenos și atent la detalii. Mă simt mult mai încrezătoare și arăt natural, dar îngrijit.", author: "Elena D", role: "Clientă din Buzău" },
   ];
 
-  const instagramPosts = [
-    "/ig1.jpg", "/ig2.jpg", "/ig3.jpg", "/ig4.jpg", "/ig5.jpg"
-  ];
 
   const allPrices = [
     { category: "Hair Styling", items: [{ name: "Tuns damă", price: "150 lei" }, { name: "Vopsit rădăcină", price: "200 lei" }, { name: "Balayage", price: "450 lei" }] },
@@ -87,13 +83,6 @@ export default function DianaEtherealHome() {
       }
    };
 
-   const scrollToIgCard = (index: number) => {
-     const igContainer = document.querySelector('.ig-scroll-container') as HTMLElement;
-     if (igContainer) {
-       const width = igContainer.clientWidth / 5; // Assuming 5 images
-       igContainer.scrollTo({ left: width * index, behavior: 'smooth' });
-     }
-   };
 
   const toggleFAQ = (index: number) => {
     setOpenFAQ(openFAQ === index ? null : index);
@@ -367,30 +356,6 @@ export default function DianaEtherealHome() {
          </div>
       </section>
 
-      {/* --- NEW: INSTAGRAM FEED --- */}
-      <section className="py-12 md:py-24 px-6 overflow-hidden">
-          <div className="max-w-7xl mx-auto">
-              <div className="flex flex-col md:flex-row md:justify-between items-start md:items-end mb-12 gap-4 md:gap-0">
-                  <div>
-                      <span className="text-diana-rose text-xs font-bold uppercase tracking-widest">Social Media</span>
-                      <h2 className="font-heading text-4xl mt-2">@dianabeautyofficial</h2>
-                  </div>
-                  <a href="#" className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest hover:text-diana-rose transition border-b border-diana-dark pb-1">
-                      Urmărește-ne <Instagram size={16}/>
-                  </a>
-              </div>
-              <div className="flex gap-4 overflow-x-auto pb-4 hide-scrollbar snap-x">
-                  {instagramPosts.map((post, i) => (
-                      <div key={i} className="min-w-[200px] h-[200px] md:min-w-[250px] md:h-[250px] relative rounded-xl overflow-hidden snap-center bg-gray-100 shrink-0 border border-white shadow-sm group cursor-pointer">
-                          <Image src={post} alt={`Instagram ${i}`} fill className="object-cover group-hover:scale-110 transition duration-700" />
-                          <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white">
-                              <Instagram />
-                          </div>
-                      </div>
-                  ))}
-              </div>
-          </div>
-      </section>
 
       {/* --- FAQ SECTION --- */}
       <section id="faq" className="py-24 px-6">
