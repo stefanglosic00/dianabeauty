@@ -60,22 +60,6 @@ export default function DianaEtherealHome() {
     }
   }, []);
 
-  useEffect(() => {
-    const handleIgScroll = () => {
-      const igContainer = document.querySelector('.ig-scroll-container') as HTMLElement;
-      if (igContainer) {
-        const { scrollLeft, clientWidth } = igContainer;
-        const index = Math.round(scrollLeft / (clientWidth / 5)); // Assuming 5 images
-        setActiveIgDot(index);
-      }
-    };
-    const igContainer = document.querySelector('.ig-scroll-container') as HTMLElement;
-    if (igContainer) {
-      igContainer.addEventListener('scroll', handleIgScroll);
-      return () => igContainer.removeEventListener('scroll', handleIgScroll);
-    }
-  }, []);
-
   const scrollToCard = (index: number) => {
       if (scrollContainerRef.current) {
           const width = scrollContainerRef.current.clientWidth;
