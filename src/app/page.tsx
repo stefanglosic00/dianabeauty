@@ -20,10 +20,10 @@ export default function DianaEtherealHome() {
 
   // --- DATA ---
   const services = [
-    { title: "Ten Luminos", icon: <Sparkles className="w-6 h-6"/>, desc: "Tratamente faciale pentru hidratare, lifting și strălucire naturală.", price: "de la 250 lei" },
-    { title: "Hair Architecture", icon: <Feather className="w-6 h-6"/>, desc: "Tuns de precizie și colorare organică adaptată fizionomiei tale.", price: "de la 150 lei" },
-    { title: "Spa Manichiură", icon: <Flower2 className="w-6 h-6"/>, desc: "Tratamente restaurative pentru mâini și unghii, cu uleiuri esențiale.", price: "de la 120 lei" },
-  ];
+     { title: "Ten luminos", icon: <Sparkles className="w-6 h-6"/>, desc: "Tratamente faciale pentru hidratare, lifting și strălucire naturală.", price: "de la 250 lei" },
+     { title: "Hair style", icon: <Feather className="w-6 h-6"/>, desc: "Tuns de precizie și colorare organică adaptată fizionomiei tale.", price: "de la 150 lei" },
+     { title: "Spa manichiură", icon: <Flower2 className="w-6 h-6"/>, desc: "Tratamente restaurative pentru mâini și unghii, cu uleiuri esențiale.", price: "de la 120 lei" },
+   ];
 
   const reviews = [
     { text: "Am încercat serviciul Pensat stilizat sprâncene la Diana Beauty și rezultatele sunt uimitoare! Pielea mea este fină, fără iritații, și procedura a fost rapidă și confortabilă. Recomand cu drag tuturor!", author: "Ana M", role: "Clientă din Buzău" },
@@ -36,9 +36,9 @@ export default function DianaEtherealHome() {
   ];
 
   const allPrices = [
-    { category: "Hair Styling", items: [{ name: "Tuns Damă", price: "150 lei" }, { name: "Vopsit Rădăcină", price: "200 lei" }, { name: "Balayage", price: "450 lei" }] },
-    { category: "Cosmetică", items: [{ name: "Curățare Profundă", price: "250 lei" }, { name: "Microneedling", price: "400 lei" }, { name: "Masaj Facial", price: "100 lei" }] },
-    { category: "Nails", items: [{ name: "Manichiură Semi", price: "120 lei" }, { name: "Pedichiură Spa", price: "150 lei" }, { name: "Construcție Gel", price: "250 lei" }] },
+    { category: "Hair Styling", items: [{ name: "Tuns damă", price: "150 lei" }, { name: "Vopsit rădăcină", price: "200 lei" }, { name: "Balayage", price: "450 lei" }] },
+    { category: "Cosmetică", items: [{ name: "Curățare profundă", price: "250 lei" }, { name: "Microneedling", price: "400 lei" }, { name: "Masaj facial", price: "100 lei" }] },
+    { category: "Manichiură și pedichiură", items: [{ name: "Manichiură semi", price: "120 lei" }, { name: "Pedichiură spa", price: "150 lei" }, { name: "Construcție gel", price: "250 lei" }] },
   ];
 
   const faqs = [
@@ -128,7 +128,7 @@ export default function DianaEtherealHome() {
 
            <div className="hidden md:flex items-center gap-8 text-xs font-bold tracking-[0.2em] uppercase text-diana-dark/70">
               <a href="#essence" className="hover:text-diana-rose transition">Poveste</a>
-              <a href="#rituals" className="hover:text-diana-rose transition">Ritualuri</a>
+              <a href="#rituals" className="hover:text-diana-rose transition">Servicii</a>
               <a href="#reviews" className="hover:text-diana-rose transition">Recenzii</a>
               <a href="#faq" className="hover:text-diana-rose transition">Întrebări</a>
               <a href="#contact" className="hover:text-diana-rose transition">Contact</a>
@@ -152,15 +152,19 @@ export default function DianaEtherealHome() {
                   className="fixed inset-0 z-[100] bg-white/98 backdrop-blur-xl flex flex-col justify-center items-center text-diana-dark md:hidden"
               >
                   <button onClick={() => setIsMenuOpen(false)} className="absolute top-6 right-6 p-2 rounded-full bg-gray-50 text-diana-dark hover:bg-diana-rose hover:text-white transition"><X size={32} /></button>
-                  <div className="flex flex-col space-y-8 text-center">
-                    {['Poveste', 'Ritualuri', 'Recenzii', 'FAQ', 'Contact'].map((item, i) => (
-                       <motion.a 
-                          key={item} href={`#${item.toLowerCase()}`} onClick={() => setIsMenuOpen(false)} 
-                          initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.1 * i }}
-                          className="font-heading text-5xl hover:text-diana-rose transition active:scale-95"
-                       >
-                          {item}
-                       </motion.a>
+                  <div className="flex flex-col text-center">
+                    {['Poveste', 'Servicii', 'Recenzii', 'FAQ', 'Contact'].map((item, i) => (
+                       <div key={item}>
+                          <a
+                             href={`#${item.toLowerCase()}`} onClick={() => setIsMenuOpen(false)}
+                             className="font-heading text-3xl hover:text-diana-rose transition active:scale-95 block py-4"
+                          >
+                             {item}
+                          </a>
+                          {i < 4 && (
+                             <div className="h-0.5 bg-gradient-to-r from-transparent via-diana-rose/70 to-transparent"></div>
+                          )}
+                       </div>
                     ))}
                   </div>
               </motion.div>
@@ -181,7 +185,7 @@ export default function DianaEtherealHome() {
                       onClick={(e) => e.stopPropagation()}
                   >
                       <button onClick={() => setIsPriceListOpen(false)} className="absolute top-6 right-6 p-2 hover:bg-gray-100 rounded-full"><X size={24}/></button>
-                      <h2 className="font-heading text-3xl mb-8 mt-4">Lista de Prețuri</h2>
+                      <h2 className="font-heading text-3xl mb-8 mt-4">Lista de prețuri</h2>
                       <div className="space-y-10">
                           {allPrices.map((cat, i) => (
                               <div key={i}>
@@ -216,7 +220,7 @@ export default function DianaEtherealHome() {
                   <span className="text-xs font-bold uppercase tracking-[0.3em] text-white/90">Beauty & Wellness</span>
                </div>
                <h1 className="font-heading text-6xl leading-[1.1] mb-6 text-white drop-shadow-lg">
-                  Redescoperă <br/> <span className="italic text-diana-rose-light">Frumusețea.</span>
+                  Redescoperă <br/> <span className="italic text-diana-rose-light">frumusețea.</span>
                </h1>
                <div className="flex flex-col gap-4 w-full max-w-xs mx-auto mt-8">
                   <a href="#rituals" className="bg-diana-rose text-white w-full py-4 rounded-full text-xs font-bold uppercase tracking-widest hover:bg-white hover:text-diana-rose transition shadow-lg">Servicii</a>
@@ -252,14 +256,14 @@ export default function DianaEtherealHome() {
                   <span className="text-xs font-bold uppercase tracking-[0.3em] text-diana-rose">Beauty & Wellness</span>
                </div>
                <h1 className="font-heading text-7xl md:text-8xl leading-[1.1] mb-8 text-white drop-shadow-lg">
-                  Redescoperă <br/> <span className="italic text-diana-rose">Frumusețea.</span>
+                  Redescoperă <br/> <span className="italic text-diana-rose">frumusețea.</span>
                </h1>
                <p className="text-xl text-gray-200 mb-10 leading-relaxed font-light drop-shadow-md">
                   Un sanctuar unde estetica avansată întâlnește relaxarea absolută. Lasă-te răsfățată de experții noștri.
                </p>
                <div className="flex items-center gap-6">
                   <a href="#rituals" className="bg-diana-rose text-white px-8 py-4 rounded-full text-xs font-bold uppercase tracking-widest hover:bg-white hover:text-diana-dark transition shadow-xl">
-                     Vezi Serviciile
+                     Vezi serviciile
                   </a>
                   <a href="#contact" className="border border-white/30 backdrop-blur-sm text-white px-8 py-4 rounded-full text-xs font-bold uppercase tracking-widest hover:bg-white hover:text-diana-dark transition">
                      Contact
@@ -273,7 +277,7 @@ export default function DianaEtherealHome() {
       <div className="overflow-hidden py-4 bg-white/30 backdrop-blur-sm border-y border-diana-rose/10">
          <motion.div animate={{ x: [0, -1000] }} transition={{ repeat: Infinity, duration: 20, ease: "linear" }} className="flex whitespace-nowrap gap-16 text-4xl font-heading text-diana-rose/40 items-center">
             {[...Array(8)].map((_, i) => (
-               <span key={i}>Estetică Facială <span className="text-diana-gold mx-4 text-2xl">✦</span> Hair Styling <span className="text-diana-gold mx-4 text-2xl">✦</span> Relaxare</span>
+               <span key={i}>Estetică facială <span className="text-diana-gold mx-4 text-2xl">✦</span> Hair styling <span className="text-diana-gold mx-4 text-2xl">✦</span> Relaxare</span>
             ))}
          </motion.div>
       </div>
@@ -282,8 +286,8 @@ export default function DianaEtherealHome() {
       <section id="rituals" className="py-32 px-6">
          <div className="max-w-7xl mx-auto">
             <div className="text-center mb-16">
-               <span className="text-diana-gold text-sm font-bold uppercase tracking-[0.2em]">Meniul Nostru</span>
-               <h2 className="font-heading text-5xl md:text-6xl mt-4">Ritualuri Premium</h2>
+               <span className="text-diana-gold text-sm font-bold uppercase tracking-[0.2em]">Serviciile noastre</span>
+               <h2 className="font-heading text-5xl md:text-6xl mt-4">Tratamente premium</h2>
             </div>
 
             <div ref={scrollContainerRef} className="flex md:grid md:grid-cols-3 gap-6 md:gap-8 overflow-x-auto md:overflow-visible pb-8 md:pb-0 -mx-6 px-6 md:mx-0 md:px-0 snap-x snap-mandatory md:snap-none hide-scrollbar">
@@ -308,7 +312,7 @@ export default function DianaEtherealHome() {
 
             <div className="text-center mt-12">
                 <button onClick={() => setIsPriceListOpen(true)} className="inline-flex items-center gap-2 border-b border-diana-dark pb-1 text-sm font-bold uppercase tracking-widest hover:text-diana-rose hover:border-diana-rose transition">
-                    Vezi Lista Completă de Prețuri <Plus size={16}/>
+                    Vezi lista completă de prețuri <Plus size={16}/>
                 </button>
             </div>
          </div>
@@ -369,7 +373,7 @@ export default function DianaEtherealHome() {
               <div className="flex flex-col md:flex-row md:justify-between items-start md:items-end mb-12 gap-4 md:gap-0">
                   <div>
                       <span className="text-diana-rose text-xs font-bold uppercase tracking-widest">Social Media</span>
-                      <h2 className="font-heading text-4xl mt-2">@dianabeauty.ro</h2>
+                      <h2 className="font-heading text-4xl mt-2">@dianabeautyofficial</h2>
                   </div>
                   <a href="#" className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest hover:text-diana-rose transition border-b border-diana-dark pb-1">
                       Urmărește-ne <Instagram size={16}/>
@@ -392,7 +396,7 @@ export default function DianaEtherealHome() {
       <section id="faq" className="py-24 px-6">
          <div className="max-w-4xl mx-auto">
             <div className="text-center mb-16">
-               <span className="text-diana-gold text-sm font-bold uppercase tracking-[0.2em]">Întrebări Frecvente</span>
+               <span className="text-diana-gold text-sm font-bold uppercase tracking-[0.2em]">Întrebări frecvente</span>
                <h2 className="font-heading text-5xl mt-4">Tot ce trebuie să știi</h2>
             </div>
             <div className="space-y-4">
@@ -452,7 +456,7 @@ export default function DianaEtherealHome() {
                </div>
             </div>
             <div className="border-t border-white/10 pt-8 w-full flex flex-col items-center text-center text-xs tracking-widest uppercase text-gray-500">
-               <p>&copy; 2024 Diana Beauty. Toate drepturile rezervate.</p>
+               <p>&copy; 2026 Diana Beauty. Toate drepturile rezervate.</p>
                <div className="flex flex-col items-center gap-2 mt-4">
                    <span>Crafted in the clouds by</span>
                    <a href="https://sky.ro" className="hover:text-white transition"><Image src="/skyro.png" alt="SkyRo" width={80} height={80} /></a>
